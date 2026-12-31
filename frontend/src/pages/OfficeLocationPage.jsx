@@ -1,4 +1,4 @@
-import { MapPin, ExternalLink, Copy, Clock, Phone, Navigation, Building } from "lucide-react";
+import { MapPin, Copy, Clock, Phone, Building } from "lucide-react";
 import toast from "react-hot-toast";
 import { COMPANY_INFO } from "@/utils/format";
 import { useSiteSettings } from "@/context/SettingsContext";
@@ -6,7 +6,6 @@ import { useSiteSettings } from "@/context/SettingsContext";
 export default function OfficeLocationPage() {
   const { settings, getWhatsAppUrl } = useSiteSettings();
   const officeAddress = settings.office_address || COMPANY_INFO.address;
-  const sharelokUrl = settings.sharelok_url || COMPANY_INFO.sharelokUrl;
   const mapsEmbedUrl =
     settings.maps_embed_url ||
     `https://maps.google.com/maps?q=${encodeURIComponent(officeAddress)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
@@ -102,19 +101,8 @@ export default function OfficeLocationPage() {
               </div>
             </div>
 
-            {/* Sharelok Buttons */}
-            <div className="pt-4 border-t border-slate-100 space-y-3">
-              <a
-                href={sharelokUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-900 text-white font-semibold hover:bg-emerald-800 transition-colors shadow-md"
-              >
-                <Navigation className="w-4 h-4" />
-                <span>Buka Sharelok Google Maps</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-
+            {/* Copy Address Button */}
+            <div className="pt-4 border-t border-slate-100">
               <button
                 type="button"
                 onClick={handleCopyAddress}
@@ -128,21 +116,6 @@ export default function OfficeLocationPage() {
 
           {/* Interactive Map Embed */}
           <div className="lg:col-span-3 bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
-            <div className="p-4 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-950">
-                <MapPin className="w-4 h-4 text-gold-600" />
-                <span>Peta Lokasi — DMS Tours &amp; Travel (Bandar Lampung)</span>
-              </div>
-              <a
-                href={sharelokUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-emerald-700 hover:underline flex items-center gap-1"
-              >
-                <span>Buka Aplikasi Maps</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
             <div className="w-full h-[420px] sm:h-[480px] bg-slate-100">
               <iframe
                 title="Peta Kantor PT. DMS Tour & Travel"
